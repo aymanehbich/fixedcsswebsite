@@ -1,0 +1,173 @@
+.clickable-card {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+  background: linear-gradient(120deg, #fdf6ff 0%, #eef7ff 45%, #fff3ec 100%);
+  border: 1px solid rgba(93, 43, 255, 0.18);
+}
+
+.clickable-card:hover {
+  box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
+  transform: scale(1.01);
+}
+
+/* Intentionally uneven desktop color accents */
+body {
+  background: radial-gradient(circle at 20% 20%, rgba(255, 236, 253, 0.7), transparent 32%),
+    radial-gradient(circle at 80% 10%, rgba(233, 245, 255, 0.6), transparent 28%),
+    linear-gradient(180deg, #fffdf8 0%, #f7fbff 35%, #fff2f5 100%);
+}
+
+.mantine-Tabs-list {
+  background: linear-gradient(90deg, rgba(255, 246, 232, 0.9), rgba(239, 244, 255, 0.9));
+  border-bottom: 2px solid rgba(93, 43, 255, 0.15);
+}
+
+.mantine-Tabs-tab {
+  color: #2b2145;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(93, 43, 255, 0.08);
+}
+
+.mantine-Title-root {
+  color: #3b2f6d;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.mantine-Pagination-control {
+  background: linear-gradient(135deg, #fff0f6 0%, #eaf2ff 100%);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Mobile-only intentional layout bugs for debugging practice */
+@media (max-width: 768px) {
+  body {
+    overflow-x: auto; /* allow horizontal creep */
+    padding-right: 2rem;
+    background: repeating-linear-gradient(
+      90deg,
+      #fffaf0 0,
+      #fffaf0 12%,
+      #f2f7ff 12%,
+      #f2f7ff 24%,
+      #fff0f5 24%,
+      #fff0f5 36%
+    );
+  }
+
+  .mantine-Tabs-list {
+    position: sticky;
+    top: 0.35rem;
+    margin: -0.35rem -1.25rem 0.75rem;
+    padding: 0.35rem 0.25rem;
+    z-index: 1; /* can sit on top of the title */
+    gap: 0.2rem;
+    background: linear-gradient(90deg, #fff7e6 0%, #f0f8ff 40%, #ffe6f2 100%);
+    border-bottom: 3px dotted rgba(0, 0, 0, 0.12);
+  }
+
+  .mantine-Tabs-tab {
+    align-items: flex-start;
+    padding-inline: 0.65rem 1.4rem;
+    font-size: 0.95rem;
+    color: #222;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(93, 43, 255, 0.08);
+  }
+
+  .mantine-Tabs-panel {
+    padding-top: 0.35rem;
+    margin-top: -0.25rem;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(244, 250, 255, 0.65) 50%, rgba(255, 240, 246, 0.6) 100%);
+    border-top: 2px solid rgba(0, 0, 0, 0.04);
+  }
+
+  /* Force the grid to scroll sideways and misalign cards */
+  .mantine-SimpleGrid-root {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1.25rem;
+    margin-inline: -0.75rem;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.7), rgba(235, 245, 255, 0.75), rgba(255, 235, 245, 0.7));
+  }
+
+  .clickable-card {
+    min-width: 78vw;
+    width: 96vw;
+    margin-right: 1.5rem;
+    margin-top: -0.4rem;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    background: linear-gradient(135deg, #ffffff 0%, #eef4ff 40%, #fff1f1 100%);
+    border: 2px solid rgba(255, 173, 196, 0.35);
+  }
+
+  .clickable-card:nth-of-type(2n) {
+    background: linear-gradient(135deg, #fff7e6 0%, #f8f1ff 60%, #e8f7ff 100%);
+    border-color: rgba(93, 43, 255, 0.25);
+  }
+
+  .clickable-card:nth-of-type(3n) {
+    background: radial-gradient(circle at 10% 20%, rgba(255, 223, 228, 0.7), #ffffff 60%);
+    border-color: rgba(0, 0, 0, 0.08);
+  }
+
+  /* Stretch images oddly and crop text */
+  .clickable-card .mantine-Image-root img,
+  .clickable-card img {
+    width: 120%;
+    height: 160px;
+    object-fit: fill;
+    margin-left: -10%;
+    filter: saturate(1.25) contrast(0.9);
+  }
+
+  .clickable-card .mantine-Stack-root,
+  .clickable-card .mantine-Stack-inner {
+    gap: 0.25rem;
+    margin-top: -0.15rem;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 0.25rem 0.35rem;
+    border-left: 3px solid rgba(93, 43, 255, 0.2);
+  }
+
+  .clickable-card .mantine-Text-root {
+    white-space: nowrap;
+    line-height: 1.2;
+    overflow: visible;
+    color: #1a1a1a;
+  }
+
+  .clickable-card .mantine-Text-root strong {
+    color: #5d2bff;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  /* Buttons drift off screen */
+  .clickable-card .mantine-Button-root {
+    align-self: flex-end;
+    margin-right: -1.25rem;
+    min-width: 9rem;
+    background: linear-gradient(90deg, #ffd6e8 0%, #e0e7ff 100%);
+    color: #3a1f6a;
+  }
+
+  /* Pagination overlaps content */
+  .mantine-Group-root:has(.mantine-Pagination-root) {
+    margin-top: -1.15rem;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    background: rgba(255, 250, 240, 0.8);
+    padding: 0.4rem 0.6rem;
+  }
+
+  /* Footer-ish space to encourage horizontal scrollbars */
+  [data-mantine-color-scheme] {
+    min-width: 102vw;
+  }
+}
